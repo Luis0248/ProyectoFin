@@ -1,0 +1,12 @@
+p7rt5sqqkk8w3cmn_high = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.sa-bogota-1.oraclecloud.com))(connect_data=(service_name=gc1c5b6c86a6319_p7rt5sqqkk8w3cmn_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+p7rt5sqqkk8w3cmn_low = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.sa-bogota-1.oraclecloud.com))(connect_data=(service_name=gc1c5b6c86a6319_p7rt5sqqkk8w3cmn_low.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+p7rt5sqqkk8w3cmn_medium = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.sa-bogota-1.oraclecloud.com))(connect_data=(service_name=gc1c5b6c86a6319_p7rt5sqqkk8w3cmn_medium.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+p7rt5sqqkk8w3cmn_tp = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.sa-bogota-1.oraclecloud.com))(connect_data=(service_name=gc1c5b6c86a6319_p7rt5sqqkk8w3cmn_tp.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+p7rt5sqqkk8w3cmn_tpurgent = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.sa-bogota-1.oraclecloud.com))(connect_data=(service_name=gc1c5b6c86a6319_p7rt5sqqkk8w3cmn_tpurgent.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+
+

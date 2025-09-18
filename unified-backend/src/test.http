@@ -1,0 +1,111 @@
+@baseUrl = http://localhost:4000
+@token = eyJhbGciOiJSUzI1NiIsImtpZCI6IjUwMDZlMjc5MTVhMTcwYWIyNmIxZWUzYjgxZDExNjU0MmYxMjRmMjAiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vYXBwYXV0ZW50aWNhY2lvbi0xOTFmZSIsImF1ZCI6ImFwcGF1dGVudGljYWNpb24tMTkxZmUiLCJhdXRoX3RpbWUiOjE3NTgwNDE1MzIsInVzZXJfaWQiOiJvRktsVFlONmJlVVRaa1FSU0dSQzJ6cG1iMnoyIiwic3ViIjoib0ZLbFRZTjZiZVVUWmtRUlNHUkMyenBtYjJ6MiIsImlhdCI6MTc1ODA0MTUzMiwiZXhwIjoxNzU4MDQ1MTMyLCJlbWFpbCI6InVzdWFyaW9AdHVwcm95ZWN0by5jb20iLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsImZpcmViYXNlIjp7ImlkZW50aXRpZXMiOnsiZW1haWwiOlsidXN1YXJpb0B0dXByb3llY3RvLmNvbSJdfSwic2lnbl9pbl9wcm92aWRlciI6InBhc3N3b3JkIn19.FCiTNdZTFPfF73DTNOVx4AYrLpYJxjldbjMpkUUSQW00fTzGgRrKtJoIrGsss6Wk4ViwFhKtDGKz4dqlTr9nfDPMqPtqHoai0ezahiJDciFnocVweDpjZTv4gHlhjla4IMvxxt4BA48-7kGk84Kg8VI9wOtevu3LmL-FMIK-PcfOf4JrBF6Z_4H7AAlxp1DZbTsyk8V8d7ovQ80VAcJcvxdGCANj4LcvYQQgshu03b8FRq1uoURMjaVQAb_P5Kfau-W4OGCymjC2UU7gNp5wx-SqoC42kV6VKF95DQYZ-K3tx-UDrLVrC272ZmKxxjSD2vdwaIoYumoCgeF_-Kw81Q
+GET {{baseUrl}}/health
+
+
+#############################
+# CLIENTES (MongoDB Atlas)
+#############################
+
+### Listar clientes
+GET {{baseUrl}}/api/clients
+Authorization: Bearer {{token}}
+
+### Crear cliente
+POST {{baseUrl}}/api/clients
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Cliente demo",
+  "razonSocial": "Bibliotecas",
+  "direccion": "Calle 56 #34",
+  "ubicacion": { "type": "Point", "coordinates": [-74.08, 4.65] },
+  "sedes": [
+    {
+      "nombre": "Oficina Bogotá",
+      "direccion": "Cra 1 #23-45",
+      "ciudad": "Bogotá",
+      "telefono": "+57 1 1234567",
+      "ubicacion": { "type": "Point", "coordinates": [-74.06, 4.62] }
+    }
+  ]
+}
+
+### Obtener cliente por ID
+@clientId = 68b57c3a7e2f195a8cb20504  
+GET {{baseUrl}}/api/clients/{{clientId}}
+Authorization: Bearer {{token}}
+
+### Actualizar cliente
+PUT {{baseUrl}}/api/clients/{{clientId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "direccion": "Nueva dirección 123"
+}
+
+### Eliminar cliente
+DELETE {{baseUrl}}/api/clients/{{clientId}}
+Authorization: Bearer {{token}}
+
+
+#############################
+# ORACLE (CRUD)
+#############################
+
+### Listar categories
+GET {{baseUrl}}/api/categories
+Authorization: Bearer {{token}}
+
+### Obtener category por ID
+@categoryId = 1
+GET {{baseUrl}}/api/categories/{{categoryId}}
+Authorization: Bearer {{token}}
+
+### Crear category
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "categoryName": "New name",
+  "description": "updated"
+}
+
+
+### Actualizar category
+PUT {{baseUrl}}/api/categories/1001
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "DESCRIPTION": "updated"
+}
+
+### Eliminar category
+DELETE {{baseUrl}}/api/categories/1001
+Authorization: Bearer {{token}}
+
+### Listar products
+GET {{baseUrl}}/api/products
+Authorization: Bearer {{token}}
+
+### Listar suppliers
+GET {{baseUrl}}/api/suppliers
+Authorization: Bearer {{token}}
+
+
+#############################
+# (Opcional) Login para obtener JWT
+#############################
+# Descomenta y ajusta si tienes /auth/login
+
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+   "email": "demo@example.com",
+   "password": "secret"
+}

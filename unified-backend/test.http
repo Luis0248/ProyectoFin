@@ -1,0 +1,163 @@
+### 🔑 Autenticación con Firebase
+POST https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=AIzaSyDVY3Zuz4bLnqVNtOoYONWbBsvGX0Xohas
+Content-Type: application/json
+
+{
+  "email": "usuario@tuproyecto.com",
+  "password": "123456",
+  "returnSecureToken": true
+}
+
+### Variables base
+@baseUrl = http://localhost:4000/api
+# Copia el idToken que devuelve Firebase aquí 👇
+@ID_TOKEN = eyJhbGciOiJSUzI1NiIsImtpZCI6IjUwMDZlMjc5MTVhMTcwYWIyNmIxZWUzYjgxZDExNjU0MmYxMjRmMjAiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vYXBwYXV0ZW50aWNhY2lvbi0xOTFmZSIsImF1ZCI6ImFwcGF1dGVudGljYWNpb24tMTkxZmUiLCJhdXRoX3RpbWUiOjE3NTgwNzI3NzgsInVzZXJfaWQiOiJvRktsVFlONmJlVVRaa1FSU0dSQzJ6cG1iMnoyIiwic3ViIjoib0ZLbFRZTjZiZVVUWmtRUlNHUkMyenBtYjJ6MiIsImlhdCI6MTc1ODA3Mjc3OCwiZXhwIjoxNzU4MDc2Mzc4LCJlbWFpbCI6InVzdWFyaW9AdHVwcm95ZWN0by5jb20iLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsImZpcmViYXNlIjp7ImlkZW50aXRpZXMiOnsiZW1haWwiOlsidXN1YXJpb0B0dXByb3llY3RvLmNvbSJdfSwic2lnbl9pbl9wcm92aWRlciI6InBhc3N3b3JkIn19.XTYfQIxyvFEc7zvMRCEopfc3JD0k-5KJV0daGgCh8YJM0evaCi4KqgRP9RmLrxD5GNRJy6xspHbfhCJDXE-h8qM0A74l706lEvyhUFSOyVqnPU7geZuj1SYkXcUjOVVgdYjPhscytSs-QUHIcyvvNbKAKwi8rS-pfTvEbAbI0rEsgfR5recwTJjybniKomDbP7GHwCNGxmaRVY7Qcc2jAOTY9rgUSeb0IE1djYs94IPJTEzk4nCgO6ib0QqJ6KsugRb_8QqLJ1vjIBTc6FVDw72_N1TocmvYDQI8Um0OoHZjRjZOl1ID3urKsCmDSe2uI4oHoVKXWy-qSgUE9aSEnQ
+
+
+
+### Health check
+GET http://localhost:4000/health
+
+### Health DB
+GET http://localhost:4000/health/db
+
+############################################################
+### EMPRESAS (Oracle)
+############################################################
+
+### Listar empresas
+GET {{baseUrl}}/empresas
+Authorization: Bearer {{ID_TOKEN}}
+
+### Obtener empresa por id
+GET {{baseUrl}}/empresas/1
+Authorization: Bearer {{ID_TOKEN}}
+
+### Crear empresa
+POST {{baseUrl}}/empresas
+Content-Type: application/json
+Authorization: Bearer {{ID_TOKEN}}
+
+{
+  "nombre": "Mi Empresa",
+  "descripcion": "Demo",
+  "calificacion": 4.7
+}
+
+### Actualizar empresa
+PUT {{baseUrl}}/empresas/1
+Content-Type: application/json
+Authorization: Bearer {{ID_TOKEN}}
+
+{
+  "nombre": "Mi Empresa Mod",
+  "descripcion": "Demo mod",
+  "calificacion": 4.9
+}
+
+### Borrar empresa
+DELETE {{baseUrl}}/empresas/1
+Authorization: Bearer {{ID_TOKEN}}
+
+############################################################
+### CATEGORIES (Oracle)
+############################################################
+
+### Listar categorías
+GET {{baseUrl}}/categories
+Authorization: Bearer {{ID_TOKEN}}
+
+### Crear categoría
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Authorization: Bearer {{ID_TOKEN}}
+
+{
+    "categoryName": "New namess",
+    "description": "updated"
+}
+
+### Actualizar categoría
+PUT {{baseUrl}}/categories/1
+Content-Type: application/json
+Authorization: Bearer {{ID_TOKEN}}
+
+{
+    "categoryName": "New namess",
+    "description": "updated"
+}
+
+### Borrar categoría
+DELETE {{baseUrl}}/categories/1
+Authorization: Bearer {{ID_TOKEN}}
+
+############################################################
+### CLIENTES (MongoDB)
+############################################################
+
+### Listar clientes
+GET {{baseUrl}}/clientes
+Authorization: Bearer {{ID_TOKEN}}
+
+### Crear cliente
+POST {{baseUrl}}/clientes
+Content-Type: application/json
+Authorization: Bearer {{ID_TOKEN}}
+
+{
+  "nombre": "Juan Pérez",
+  "email": "juan@demo.com"
+}
+
+### Actualizar cliente
+PUT {{baseUrl}}/clientes/1
+Content-Type: application/json
+Authorization: Bearer {{ID_TOKEN}}
+
+{
+  "nombre": "Juan Pérez Mod",
+  "email": "juan.mod@demo.com"
+}
+
+### Borrar cliente
+DELETE {{baseUrl}}/clientes/1
+Authorization: Bearer {{ID_TOKEN}}
+
+
+############################################################
+### ESTUDIANTES (Oracle)
+############################################################
+
+### Listar estudiantes
+GET {{baseUrl}}/students
+Authorization: Bearer {{ID_TOKEN}}
+
+### Obtener estudiante por id
+GET {{baseUrl}}/students/1
+Authorization: Bearer {{ID_TOKEN}}
+
+### Crear estudiante
+POST {{baseUrl}}/students
+Content-Type: application/json
+Authorization: Bearer {{ID_TOKEN}}
+
+{
+  "nombre": "Carlos López",
+  "email": "carlos@demo.com",
+  "carrera": "Ingeniería de Sistemas"
+}
+
+### Actualizar estudiante
+PUT {{baseUrl}}/students/1
+Content-Type: application/json
+Authorization: Bearer {{ID_TOKEN}}
+
+{
+  "nombre": "Carlos López Mod",
+  "email": "carlos.mod@demo.com",
+  "carrera": "Ingeniería de Software"
+}
+
+### Borrar estudiante
+DELETE {{baseUrl}}/students/1
+Authorization: Bearer {{ID_TOKEN}}
